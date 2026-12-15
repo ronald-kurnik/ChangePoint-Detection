@@ -24,7 +24,7 @@ pip install numpy matplotlib
 
 | Feature | Online CUSUM (Tabular) | Offline CUSUM (Global Residual) |
 | :--- | :--- | :--- |
-| **Script** | [`OnlineChangePoint.py`](OnlineChangePoint.py.py) | [`OfflineChangePoint.py`](OfflineChangePoint.py) |
+| **Script** | [`OnlineChangePoint.py`](OnlineChangePoint.py) | [`OfflineChangePoint.py`](OfflineChangePoint.py) |
 | **Use Case** | Real-time streaming, live alerting, edge devices | Historical batch analysis, post-mortem logs |
 | **Data Access** | Causal (looks only at past & current samples) | Retrospective (looks at past & future samples) |
 | **Warm-up Period** | Required to estimate initial baseline mean and noise | None (uses the entire recording immediately) |
