@@ -8,9 +8,8 @@ This guide covers both **Online (real-time streaming)** and **Offline (retrospec
 
 ## 1. Repository Files
 
-* [`README.md`](cusum_change_point_detection.md) — Overview, plain-text equations, and parameter tuning guide.
-* [`online_cusum.py`](online_cusum.py) — Real-time streaming CUSUM implementation with spike filtering and automatic baseline recalibration.
-* [`offline_global_cusum.py`](offline_global_cusum.py) — Retrospective global CUSUM with bootstrap permutation testing and recursive binary segmentation.
+* [`OnlineChangePoint.py`](OnlineChangePoint.py) — Real-time streaming CUSUM implementation with spike filtering and automatic baseline recalibration.
+* [`OfflineChangePoint.py`](OfflineChangePoint.py) — Retrospective global CUSUM with bootstrap permutation testing and recursive binary segmentation.
 
 ### Prerequisites
 Install the required dependencies before running the scripts:
@@ -25,7 +24,7 @@ pip install numpy matplotlib
 
 | Feature | Online CUSUM (Tabular) | Offline CUSUM (Global Residual) |
 | :--- | :--- | :--- |
-| **Script** | [`online_cusum.py`](online_cusum.py) | [`offline_global_cusum.py`](offline_global_cusum.py) |
+| **Script** | [`OnlineChangePoint.py`](OnlineChangePoint.py.py) | [`OfflineChangePoint.py`](OfflineChangePoint.py) |
 | **Use Case** | Real-time streaming, live alerting, edge devices | Historical batch analysis, post-mortem logs |
 | **Data Access** | Causal (looks only at past & current samples) | Retrospective (looks at past & future samples) |
 | **Warm-up Period** | Required to estimate initial baseline mean and noise | None (uses the entire recording immediately) |
@@ -65,7 +64,7 @@ Parameters are scaled to the process standard deviation (`σ`):
 3. **Automatic Re-Calibration:** Upon detecting a shift, the accumulators reset to `0` and the detector re-learns the new regime's baseline so it does not fire repeated alarms on the same shift.
 
 ### Running the Online Script & Output
-Run [`online_cusum.py`](online_cusum.py) to generate the diagnostic chart:
+Run [`OnlineChangePoint`](OfflineChangePoint.py) to generate the diagnostic chart:
 
 ```bash
 python online_cusum.py
@@ -96,7 +95,7 @@ Whenever the underlying mean shifts upward or downward, `S[t]` changes slope sha
 2. **Recursive Binary Segmentation:** Once a change point is confirmed at index `cp`, the dataset is split into `[start : cp]` and `[cp : end]`, and the test repeats recursively on each half to find multiple consecutive shifts.
 
 ### Running the Offline Script & Output
-Run [`offline_global_cusum.py`](offline_global_cusum.py) to generate the diagnostic chart:
+Run [`OfflineChangePoint.py`](OfflineChangePoint.py) to generate the diagnostic chart:
 
 ```bash
 python offline_global_cusum.py
