@@ -70,7 +70,7 @@ Run [`OnlineChangePoint`](OfflineChangePoint.py) to generate the diagnostic char
 python online_cusum.py
 ```
 
-![Online CUSUM Detection Plot](online_cusum_clean.png)
+![OnlineChangePoint](OnlineChangePoint.png)
 
 ---
 
@@ -101,7 +101,7 @@ Run [`OfflineChangePoint.py`](OfflineChangePoint.py) to generate the diagnostic 
 python offline_global_cusum.py
 ```
 
-![Offline Global CUSUM Detection Plot](offline_global_cusum.png)
+![OfflineChangePoint](OfflineChangePoint.png)
 
 ---
 
